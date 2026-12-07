@@ -7,7 +7,9 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "agent": "tsx --env-file=.env src/run-agent.ts",
     "drill:loop": "tsx scratch/loop-drill.ts",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "react": "tsx --env-file=.env src/run-react.ts",
+    "drill:react": "tsx scratch/react-drill.ts"
   },
   "repository": {
     "type": "git",
