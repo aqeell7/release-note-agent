@@ -9,7 +9,9 @@
     "drill:loop": "tsx scratch/loop-drill.ts",
     "typecheck": "tsc",
     "react": "tsx --env-file=.env src/run-react.ts",
-    "drill:react": "tsx scratch/react-drill.ts"
+    "drill:react": "tsx scratch/react-drill.ts",
+    "plan": "tsx --env-file=.env src/run-plan.ts",
+    "drill:plan": "tsx scratch/plan-drill.ts"
   },
   "repository": {
     "type": "git",
