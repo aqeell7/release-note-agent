@@ -104,6 +104,8 @@ export function makeReplanner(): Replanner {
         "The worker has these tools:",
         toolMenu(),
         "Keep remaining steps that still make sense, change or drop ones that cannot work, and add steps that work around the failure.",
+        "A 404 or 'not found' error means that page does not exist. Do NOT guess other URLs or paths for it.",
+        "Instead, drop that item, keep going with the rest of the task, and note in the final output that it was unavailable.",
         "Never repeat the exact step that failed.",
         "If the task cannot be fully done, plan to finish what is possible and to say clearly what is missing in the output.",
         "Return an empty list only if nothing useful is left to do.",
