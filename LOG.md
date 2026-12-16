@@ -31,7 +31,7 @@ Task: "Summarize inbox/pr-103.md into csv-notes.md" (trace: traces/react-2026-12
 | for-loop, callModel, exit on no tool_calls, throw at maxTurns | ToolLoopAgent + stopWhen: isStepCount(10) | the whole loop — and the cap now stops SILENTLY instead of throwing |
 | push assistant reply, then one role:"tool" message per tool_call_id | (nothing) | all message bookkeeping; I can't print messages unless I ask for result.response |
 | usage counter in model.ts | result.totalUsage | token totals across steps |
-| openai.chat.completions.create | openai("gpt-5-nano") | the provider API (it even uses a different OpenAI endpoint by default) |
+| openai.chat.completions.create | openai("gpt-6-luna") | the provider API (it even uses a different OpenAI endpoint by default) |
 
 Run (same inbox task): steps __ · time __ s · tokens __/__ · cost $__  (S1: 5 · 13.2 s · 3,795/1,316 · $0.00072)
 Takeaway: the SDK is faster to write and harder to debug — writing the loop by hand first is why I can read what it does.

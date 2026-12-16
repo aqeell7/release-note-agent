@@ -6,7 +6,7 @@ import { StepSchema, type CallStep } from "./react.js";
 
 const client = new OpenAI(); // reads OPENAI_API_KEY from the environment
 
-// gpt-5-nano prices, dollars per 1M tokens
+// gpt-6-luna prices, dollars per 1M tokens
 const PRICE_IN = 0.05;
 const PRICE_OUT = 0.4;
 
@@ -21,7 +21,7 @@ export function usageCost(): number {
 export function makeCallModel(tools: ChatCompletionTool[]): CallModel {
   return async (messages) => {
     const res = await client.chat.completions.create({
-      model: "gpt-5-nano",
+      model: "gpt-6-luna",
       messages,
       tools,
       tool_choice: "auto",
@@ -41,7 +41,7 @@ export function makeCallModel(tools: ChatCompletionTool[]): CallModel {
 export function makeCallStep(): CallStep {
   return async (messages) => {
     const res = await client.chat.completions.parse({
-      model: "gpt-5-nano",
+      model: "gpt-6-luna",
       messages,
       response_format: zodResponseFormat(StepSchema, "react_step"),
       reasoning_effort: "low",

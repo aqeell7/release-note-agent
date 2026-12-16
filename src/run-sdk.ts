@@ -48,7 +48,7 @@ const tools = {
 
 // The whole S1 loop (call model → run tools → push results → repeat → stop) lives inside this object.
 const agent = new ToolLoopAgent({
-  model: openai("gpt-5-nano"),
+  model: openai("gpt-6-luna"),
   instructions: INSTRUCTIONS,
   tools,
   stopWhen: isStepCount(10), // = S1's maxTurns

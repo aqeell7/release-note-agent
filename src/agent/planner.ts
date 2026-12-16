@@ -28,7 +28,7 @@ function doneSoFar(done: StepRecord[]): string {
 // One strict-JSON call that returns a list of steps.
 async function askForSteps(system: string, user: string): Promise<string[]> {
   const res = await client.chat.completions.parse({
-    model: "gpt-5-nano",
+    model: "gpt-6-luna",
     messages: [
       { role: "system", content: system },
       { role: "user", content: user },
