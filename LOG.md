@@ -35,3 +35,11 @@ Task: "Summarize inbox/pr-103.md into csv-notes.md" (trace: traces/react-2026-12
 
 Run (same inbox task): steps __ · time __ s · tokens __/__ · cost $__  (S1: 5 · 13.2 s · 3,795/1,316 · $0.00072)
 Takeaway: the SDK is faster to write and harder to debug — writing the loop by hand first is why I can read what it does.
+
+## Wk 4 · S3 — Plan-and-Execute
+
+- Inbox task (gpt-5-nano): 13 calls, 37.4 s, $0.00316, the most expensive of S1 / ReAct / plan-execute. Executors did extra work (fetched specs twice) and pasted whole files into their DONE: hand-offs.
+- Broken-link task, first try: the re-planner kept guessing other billing URLs → gave up after 2 re-plans (the maxReplans cap worked).
+- Fix (one change, in the re-planner prompt): "404 means the page doesn't exist — don't guess URLs; drop it and note it missing."
+- Retry (gpt-6-luna): 404 → 1 re-plan → specs.md with the dark-mode fact + "billing unavailable". Recovered.
+- Lesson: re-planning only helps with TASK failures. A SYSTEM error (a 400 from a bad API setting) can't be planned around: it should stop the run.

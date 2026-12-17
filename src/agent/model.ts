@@ -7,8 +7,8 @@ import { StepSchema, type CallStep } from "./react.js";
 const client = new OpenAI(); // reads OPENAI_API_KEY from the environment
 
 // gpt-6-luna prices, dollars per 1M tokens
-const PRICE_IN = 0.05;
-const PRICE_OUT = 0.4;
+const PRICE_IN = 0.1;
+const PRICE_OUT = 0.5;
 
 // Running bill for the whole agent run.
 export const usage = { calls: 0, inputTokens: 0, outputTokens: 0, thinkingTokens: 0 };
@@ -25,7 +25,7 @@ export function makeCallModel(tools: ChatCompletionTool[]): CallModel {
       messages,
       tools,
       tool_choice: "auto",
-      reasoning_effort: "low",
+      reasoning_effort: "none",      
     });
 
     usage.calls++;

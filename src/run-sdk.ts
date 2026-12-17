@@ -94,7 +94,7 @@ async function main() {
   const usage = await result.totalUsage;
   const input = usage.inputTokens ?? 0;
   const output = usage.outputTokens ?? 0;
-  const cost = (input * 0.05 + output * 0.4) / 1_000_000;
+  const cost = (input * 0.1 + output * 0.5) / 1_000_000;
   const seconds = ((Date.now() - started) / 1000).toFixed(1);
   console.log(
     `\n\nsteps: ${steps.length} · time: ${seconds}s · tokens in/out: ${input}/${output}` +
@@ -102,4 +102,4 @@ async function main() {
   );
 }
 
-main();
+main(); 
