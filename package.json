@@ -12,7 +12,9 @@
     "drill:react": "tsx scratch/react-drill.ts",
     "plan": "tsx --env-file=.env src/run-plan.ts",
     "drill:plan": "tsx scratch/plan-drill.ts",
-    "sdk": "tsx --env-file=.env src/run-sdk.ts"
+    "sdk": "tsx --env-file=.env src/run-sdk.ts",
+    "chat": "tsx --env-file=.env src/run-chat.ts",
+    "drill:memory": "tsx scratch/memory-drill.ts"
   },
   "repository": {
     "type": "git",
