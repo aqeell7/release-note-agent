@@ -158,3 +158,4 @@ vite.config.ts.timestamp-*
 
 workspace/*.md
 chat-state/
+run-state/

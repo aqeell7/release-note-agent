@@ -14,7 +14,9 @@
     "drill:plan": "tsx scratch/plan-drill.ts",
     "sdk": "tsx --env-file=.env src/run-sdk.ts",
     "chat": "tsx --env-file=.env src/run-chat.ts",
-    "drill:memory": "tsx scratch/memory-drill.ts"
+    "drill:memory": "tsx scratch/memory-drill.ts",
+    "resume": "tsx --env-file=.env src/run-resume.ts",
+    "drill:resume": "tsx scratch/resume-drill.ts"
   },
   "repository": {
     "type": "git",

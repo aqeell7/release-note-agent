@@ -43,3 +43,16 @@ Takeaway: the SDK is faster to write and harder to debug — writing the loop by
 - Fix (one change, in the re-planner prompt): "404 means the page doesn't exist — don't guess URLs; drop it and note it missing."
 - Retry (gpt-6-luna): 404 → 1 re-plan → specs.md with the dark-mode fact + "billing unavailable". Recovered.
 - Lesson: re-planning only helps with TASK failures. A SYSTEM error (a 400 from a bad API setting) can't be planned around: it should stop the run.
+
+## Wk 4 · S6 — Kill and resume
+
+Saved after the plan, after every step and after every re-plan → run-state/run.json (+ run.md checklist):
+- task — so progress is only reused for the SAME task
+- plan, remaining, done (with each step's result text), replans — the loop's 4 variables; enough to continue
+- status running/done — a finished run is never "resumed"
+
+Why: a crash only costs the step that was in progress; finished steps (and the planner call) are never paid for twice.
+Not saved: each executor's inner conversation, the token bill. A crash mid-step re-runs that step (fine for read/write,
+risky for actions like sending email → would need a "did I already do this?" check).
+
+Run: crash after step 2 → resumed, finished in __ steps total; run 1 __ calls $__, run 2 __ calls $__.
