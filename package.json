@@ -1,7 +1,7 @@
 {
   "name": "release-note-agent",
   "version": "1.0.0",
-  "description": "",
+  "description": "An AI agent that writes release notes from real GitHub commits, built pattern by pattern: tool loop, ReAct, plan-and-execute, AI SDK, memory, resume, MCP and LangGraph.",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
@@ -16,7 +16,12 @@
     "chat": "tsx --env-file=.env src/run-chat.ts",
     "drill:memory": "tsx scratch/memory-drill.ts",
     "resume": "tsx --env-file=.env src/run-resume.ts",
-    "drill:resume": "tsx scratch/resume-drill.ts"
+    "drill:resume": "tsx scratch/resume-drill.ts",
+    "mcp:server": "tsx --env-file=.env src/mcp/server.ts",
+    "mcp:check": "tsx --env-file=.env scratch/mcp-check.ts",
+    "mcp:agent": "tsx --env-file=.env src/run-mcp-agent.ts",
+    "graph": "tsx --env-file=.env src/run-graph.ts",
+    "drill:graph": "tsx scratch/graph-drill.ts"
   },
   "repository": {
     "type": "git",
@@ -32,6 +37,10 @@
   "homepage": "https://github.com/aqeell7/release-note-agent#readme",
   "dependencies": {
     "@ai-sdk/openai": "^4.0.137",
+    "@langchain/core": "^1.5.7",
+    "@langchain/langgraph": "^1.8.2",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@modelcontextprotocol/server": "^2.6.0",
     "ai": "^7.1.8",
     "openai": "^7.65.0",
     "zod": "^4.6.7"
